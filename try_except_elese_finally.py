@@ -16,7 +16,7 @@ class Customer:
 def Grab_Customer_Info(INFO): #Reciveng customer_one_info as INFO
        try:
            total_spend=Calc_user_spend(INFO.money_spend) #sending  [6800,560,680,231,454,53,213] as money_spend using the name of the data from line 5 inside a try block
-       except ValueError:
+       except KeyError:
               print("opps incorrect value provided for the Calc_user_spend() fuction") #checking for value error
        else:
             # magical way to run a code if we did not incounter with error it is   like  telling python to run the else block code if we pass the try block successfuly .
@@ -39,7 +39,10 @@ def LoyalityMedal(INFO):
 
 
 
-customer_one_data=Customer("Fuad","+251983063071",{"Item": "Food" , "Price" : [6800,560,680,231,454,53,213]})
+customer_one_data=Customer("Fuad","+251983063071",{"Item": "Food" , "Price" : [
+    #  "apple", "mango","banana"
+     6800,560,680,231,454,53,213
+     ]})
 
 
 Grab_Customer_Info(customer_one_data) #sending customer_one_data to this functoion Grab_Customer_Info() 
